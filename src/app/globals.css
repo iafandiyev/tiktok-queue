@@ -1,26 +1,213 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #09090b; /* Rich dark zinc */
+  --foreground: #fafafa; /* Bright white zinc */
+  
+  --primary: #a855f7; /* Violet */
+  --primary-glow: rgba(168, 85, 247, 0.15);
+  
+  --accent-cyan: #06b6d4;
+  --accent-cyan-glow: rgba(6, 182, 212, 0.2);
+  
+  --accent-emerald: #10b981;
+  --accent-emerald-glow: rgba(16, 185, 129, 0.2);
+  
+  --accent-orange: #f97316;
+  --accent-orange-glow: rgba(249, 115, 22, 0.2);
+  
+  --glass-bg: rgba(15, 15, 25, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.4);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Light mode support if requested, keeping it sleek and high contrast */
+.light-mode {
+  --background: #fafafa;
+  --foreground: #09090b;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.05);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-bg-zinc: #09090b;
+  --color-glass-card: var(--glass-bg);
+  --color-glass-border: var(--glass-border);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+  font-weight: 600; /* Default readable boldish text weight */
+}
+
+/* Ensure all headings, buttons, and crucial labels are bold and readable */
+h1, h2, h3, h4, h5, h6, button, label, input, select, .font-bold-readable {
+  font-weight: 700 !important;
+}
+
+/* Dynamic Animated Background */
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -20;
+  overflow: hidden;
+  background-color: var(--background);
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.45;
+  animation: float-blob 25s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+  top: -10%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, rgba(0,0,0,0) 70%);
+  animation-duration: 20s;
+}
+
+.blob-2 {
+  bottom: -10%;
+  right: -10%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.25) 0%, rgba(0,0,0,0) 70%);
+  animation-duration: 28s;
+  animation-delay: -5s;
+}
+
+.blob-3 {
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.2) 0%, rgba(0,0,0,0) 70%);
+  animation-duration: 35s;
+  animation-delay: -10s;
+}
+
+@keyframes float-blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+/* Premium Glassmorphic Classes */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 var(--glass-shadow);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), 0 0 15px 1px var(--primary-glow);
+}
+
+/* Custom Neon Glow Styles */
+.glow-cyan {
+  box-shadow: 0 0 15px var(--accent-cyan-glow);
+  text-shadow: 0 0 8px var(--accent-cyan-glow);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 15px var(--accent-emerald-glow);
+  text-shadow: 0 0 8px var(--accent-emerald-glow);
+}
+
+.glow-orange {
+  box-shadow: 0 0 15px var(--accent-orange-glow);
+  text-shadow: 0 0 8px var(--accent-orange-glow);
+}
+
+.glow-violet {
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+/* Pulse Animations for status badges */
+.pulse-cyan {
+  animation: pulse-c 2s infinite alternate;
+}
+
+.pulse-emerald {
+  animation: pulse-e 2s infinite alternate;
+}
+
+.pulse-orange {
+  animation: pulse-o 2s infinite alternate;
+}
+
+@keyframes pulse-c {
+  0% { box-shadow: 0 0 4px var(--accent-cyan-glow); }
+  100% { box-shadow: 0 0 16px rgba(6, 182, 212, 0.5); }
+}
+
+@keyframes pulse-e {
+  0% { box-shadow: 0 0 4px var(--accent-emerald-glow); }
+  100% { box-shadow: 0 0 16px rgba(16, 185, 129, 0.5); }
+}
+
+@keyframes pulse-o {
+  0% { box-shadow: 0 0 4px var(--accent-orange-glow); }
+  100% { box-shadow: 0 0 16px rgba(249, 115, 22, 0.5); }
+}
+
+/* Scrollbar customizations */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Text Selection Glow */
+::selection {
+  background: rgba(168, 85, 247, 0.3);
+  color: #fff;
+}
+
+/* Hide Next.js Dev Badge Overlay on Bottom Right */
+nextjs-portal, 
+#nextjs-dev-overlay {
+  display: none !important;
 }

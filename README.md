@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TikTok Musiqi Növbəsi (TikTok Music Queue)
 
-## Getting Started
+Bu layihə, TikTok linklərini real vaxt rejimində növbəyə əlavə etmək və idarə etmək üçün hazırlanmış, Apple dizayn səviyyəsində, tam responsive (mobil və kompüter uyğunluqlu) premium veb tətbiqidir.
 
-First, run the development server:
+Tətbiq tamamilə Azərbaycan dilində hazırlanmışdır və GitHub Pages-ə birbaşa deploy oluna bilən şəkildə konfiqurasiya edilmişdir.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Texnologiyalar
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Next.js 15 (Static HTML Export)** — Sürətli statik səhifələr üçün.
+- **React 19 & TypeScript** — Güclü tip təhlükəsizliyi və komponent arxitekturası.
+- **Tailwind CSS v4** — Premium glassmorphism və neon effektli dizayn sistemi.
+- **Framer Motion** — 60 FPS sürətində rəvan animasiyalar.
+- **Firebase Firestore** — Real-time bulut məlumat bazası (könüllü).
+- **LocalStorage Fallback** — Əgər Firebase qoşulmayıbsa və ya oflayn rejimdədirsə, məlumatları brauzerin yerli yaddaşında saxlayan və tablar arası sinxronizasiya edən sistem.
+- **PWA (Progressive Web App)** — Manifest və Service Worker sayəsində tətbiqi telefona/kompüterə quraşdırmaq və oflayn istifadə etmək mümkündür.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🎨 Premium Apple Dizaynı
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Glassmorphism** — Yarı şəffaf panellər, rəvan blur effektləri (`backdrop-filter`).
+- **Glow & Pulse** — Növbə statuslarına uyğun neon parıltılar və animasiyalı işıqlar.
+- **Animated Background** — Arxa fonda yavaş hərəkət edən gradient rəng kürələri.
+- **Oxunaqlı Qalın Mətnlər** — Bütün mətnlər və başlıqlar qalın, aydın və yüksək kontrastlıdır.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🛠️ Quraşdırma və Yerli Başlatma
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Layihəni yerli kompüterinizdə başlatmaq üçün aşağıdakı addımları izləyin:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Kitabxanaları yükləyin:**
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+2. **Tətbiqi inkişaf (development) rejimində başladın:**
+   ```bash
+   npm run dev
+   ```
+   Tətbiq brauzerinizdə `http://localhost:3000` ünvanında açılacaqdır.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **Layihəni statik olaraq yığın (Build):**
+   ```bash
+   npm run build
+   ```
+   Bu komanda `out` qovluğunda tam hazır statik HTML, CSS və JS fayllarını yaradacaq.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🔐 Admin Paneli Məlumatları
+
+İstifadəçi növbəsini idarə etmək üçün admin panelinə daxil olmalısınız:
+
+- **Keçid linki:** `/admin`
+- **İstifadəçi adı (Username):** `admin`
+- **Şifrə (Password):** `admin123`
+
+### Admin Panelinin İmkanları:
+- **Statistikalar Paneli:** Ümumi link sayı, bugünkü fəallıq və son hərəkətlərin monitorinqi.
+- **Mahnılar Yükləndi Düyməsi:** Bu böyük yaşıl düyməyə basdıqda:
+  1. Mövcud aktiv növbə arxivləşir və "Yükləmə Tarixçəsi" səhifəsinə köçürülür.
+  2. Aktiv növbə siyahısı tam təmizlənir.
+  3. Yeni əlavə ediləcək linkin növbə nömrəsi yenidən 1-dən başlayır.
+  4. Ekran boyu premium uğur animasiyası açılır və bildiriş göstərilir.
+- **CRUD İdarəetməsi:** Aktiv linkləri birbaşa cədvəldən silmək, redaktə etmək və statusunu ("Gözləyir", "İşlənir", "Tamamlandı") dəyişmək mümkündür.
+- **Export Seçimləri:** Siyahını CSV (Excel formatı) və ya JSON olaraq kompüterə yükləmək.
+- **Logların İzlənməsi:** Admin fəaliyyət tarixçəsinin qeydləri.
+
+---
+
+## 🗄️ Firebase Firestore Tənzimlənməsi (Könüllü)
+
+Tətbiq heç bir tənzimləmə olmadan yerli yaddaşda (LocalStorage) mükəmməl işləyir. Lakin real bulut bazası qoşmaq istəyirsinizsə:
+
+1. Layihənin kök qovluğunda `.env.local` adlı fayl yaradın.
+2. Aşağıdakı Firebase açarlarını daxil edin:
+   ```env
+   NEXT_PUBLIC_FIREBASE_API_KEY=sizin_api_key
+   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=sizin_auth_domain
+   NEXT_PUBLIC_FIREBASE_PROJECT_ID=sizin_project_id
+   NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=sizin_storage_bucket
+   NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=sizin_sender_id
+   NEXT_PUBLIC_FIREBASE_APP_ID=sizin_app_id
+   ```
+3. Tətbiqi yenidən başladın. Sol altda "Bulut verilənlər bazası aktivdir (Firebase)" bildirişi çıxacaq və məlumatlar Firestore ilə real-time sinxronizasiya olunacaq.
+
+---
+
+## 📦 GitHub Pages Deployment
+
+Layihə GitHub Actions vasitəsilə avtomatik yerləşdirilmək üçün tam konfiqurasiya olunub.
+
+1. Layihəni öz GitHub repozitoriyanıza yükləyin (push).
+2. GitHub repozitoriyanızın tənzimləmələrinə gedin: **Settings ➡️ Pages**
+3. **Build and deployment** bölməsində **Source** hissəsini **GitHub Actions** olaraq seçin.
+4. `.github/workflows/nextjs.yml` faylı sayəsində repozitoriyaya hər kod yüklədikdə tətbiqiniz avtomatik build olunub pulsuz olaraq GitHub Pages-də yayımlanacaqdır!

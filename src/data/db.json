@@ -1,0 +1,46 @@
+{
+  "queue": [],
+  "history": [
+    {
+      "id": "BATCH-53776699",
+      "date": "2026-06-12",
+      "time": "12:42:56",
+      "links": [
+        "https://vt.tiktok.com/ZSQ5sYDAy/"
+      ],
+      "itemCount": 1,
+      "timestamp": 1781253776699
+    }
+  ],
+  "logs": [
+    {
+      "id": "3czv98s45",
+      "action": "Növbəyə Əlavə Edildi",
+      "details": "Yeni link əlavə olundu: https://vt.tiktok.com/ZSQ5sYDAy/ (#1)",
+      "timestamp": "12.06.2026 - 12:41:55",
+      "epoch": 1781253715825
+    },
+    {
+      "id": "pmlbhw43w",
+      "action": "Status Dəyişdirildi",
+      "details": "#1 növbəli elementin statusu 'İşlənir' olaraq yeniləndi",
+      "timestamp": "2026-06-12 - 12:42:06",
+      "epoch": 1781253726474
+    },
+    {
+      "id": "ihs5rx2ne",
+      "action": "Status Dəyişdirildi",
+      "details": "#1 növbəli elementin statusu 'Tamamlandı' olaraq yeniləndi",
+      "timestamp": "2026-06-12 - 12:42:48",
+      "epoch": 1781253768215
+    },
+    {
+      "id": "vktps9r1r",
+      "action": "Mahnılar Yükləndi Sıfırlaması",
+      "details": "Aktiv növbə tarixçəyə köçürüldü (1 mahnı) və növbə sıfırlandı",
+      "timestamp": "2026-06-12 - 12:42:57",
+      "epoch": 1781253777306
+    }
+  ],
+  "counter": 0
+}
